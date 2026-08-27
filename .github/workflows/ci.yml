@@ -90,6 +90,11 @@ jobs:
         working-directory: packages/contracts
 
       - run: pnpm build:packages
+
+      # The Prisma client is generated into a gitignored directory, and the
+      # server's `typecheck` is a bare tsc, so nothing else creates it first.
+      - run: pnpm --filter @aetherforge/server db:generate
+
       - run: pnpm -r typecheck
       - run: pnpm exec eslint packages apps
       - run: pnpm format:check
