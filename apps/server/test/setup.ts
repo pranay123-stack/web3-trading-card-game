@@ -6,6 +6,10 @@ import { readFileSync } from 'node:fs';
  * Registered as a vitest `setupFile`, so it runs ahead of every import in the
  * test files — which matters because `env.ts` caches its parsed configuration
  * on first use.
+ *
+ * These are defaults, not overrides. A fresh checkout with nothing exported
+ * gets the docker-compose ports in `.env.test`; CI, which runs Postgres and
+ * Redis as services on different ports, exports its own and those win.
  */
 for (const line of readFileSync(new URL('../.env.test', import.meta.url), 'utf8').split('\n')) {
   const trimmed = line.trim();
@@ -20,5 +24,5 @@ for (const line of readFileSync(new URL('../.env.test', import.meta.url), 'utf8'
   ) {
     value = value.slice(1, -1);
   }
-  process.env[key] = value;
+  if (process.env[key] === undefined) process.env[key] = value;
 }
