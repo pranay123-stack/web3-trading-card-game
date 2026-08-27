@@ -1,0 +1,46 @@
+{
+  "name": "Emberfist Brawler",
+  "description": "Turn-one pressure that trades up and dies happy.\n\n\"Guard? Never met her.\"",
+  "image": "/cards/emberfist-brawler.svg",
+  "external_url": "https://aetherforge.example/cards/emberfist-brawler",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "EMBERFORGE"
+    },
+    {
+      "trait_type": "Element",
+      "value": "FIRE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 1
+    },
+    {
+      "trait_type": "Attack",
+      "value": 2
+    },
+    {
+      "trait_type": "Health",
+      "value": 2
+    }
+  ],
+  "properties": {
+    "cardId": 12,
+    "slug": "emberfist-brawler",
+    "abilities": [],
+    "maxSupply": 100000
+  }
+}

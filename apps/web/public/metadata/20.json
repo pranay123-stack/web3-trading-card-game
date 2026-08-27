@@ -1,0 +1,46 @@
+{
+  "name": "Thornback Boar",
+  "description": "A durable three-drop that survives the sweepers.\n\nTwice the temper, half the sense, all of the bristles.",
+  "image": "/cards/thornback-boar.svg",
+  "external_url": "https://aetherforge.example/cards/thornback-boar",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "VERDANT"
+    },
+    {
+      "trait_type": "Element",
+      "value": "NATURE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Attack",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 4
+    }
+  ],
+  "properties": {
+    "cardId": 20,
+    "slug": "thornback-boar",
+    "abilities": [],
+    "maxSupply": 100000
+  }
+}

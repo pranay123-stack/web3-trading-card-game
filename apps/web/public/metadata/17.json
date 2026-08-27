@@ -1,0 +1,54 @@
+{
+  "name": "Ashfall Drake",
+  "description": "Attacks the turn it lands and pushes damage through blockers.\n\nAshfall is what the valley is called now. It had another name.",
+  "image": "/cards/ashfall-drake.svg",
+  "external_url": "https://aetherforge.example/cards/ashfall-drake",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "EPIC"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "EMBERFORGE"
+    },
+    {
+      "trait_type": "Element",
+      "value": "FIRE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 5
+    },
+    {
+      "trait_type": "Attack",
+      "value": 5
+    },
+    {
+      "trait_type": "Health",
+      "value": 4
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "SWIFT"
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "PIERCE"
+    }
+  ],
+  "properties": {
+    "cardId": 17,
+    "slug": "ashfall-drake",
+    "abilities": [],
+    "maxSupply": 5000
+  }
+}

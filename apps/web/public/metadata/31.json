@@ -1,0 +1,52 @@
+{
+  "name": "Deepwater Oracle",
+  "description": "Refills a hand emptied by trading.\n\nDown there, the water is old enough to answer questions.",
+  "image": "/cards/deepwater-oracle.svg",
+  "external_url": "https://aetherforge.example/cards/deepwater-oracle",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "TIDEBORN"
+    },
+    {
+      "trait_type": "Element",
+      "value": "WATER"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 5
+    },
+    {
+      "trait_type": "Attack",
+      "value": 4
+    },
+    {
+      "trait_type": "Health",
+      "value": 5
+    }
+  ],
+  "properties": {
+    "cardId": 31,
+    "slug": "deepwater-oracle",
+    "abilities": [
+      {
+        "name": "Deep Sight",
+        "text": "On play: draw 2 cards.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

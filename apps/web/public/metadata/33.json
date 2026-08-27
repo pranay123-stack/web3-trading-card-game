@@ -1,0 +1,52 @@
+{
+  "name": "Abyssal Leviathan",
+  "description": "Lands, freezes the board, and takes over.\n\nIt surfaced once, in living memory, and the coast was moved inland.",
+  "image": "/cards/abyssal-leviathan.svg",
+  "external_url": "https://aetherforge.example/cards/abyssal-leviathan",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "EPIC"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "TIDEBORN"
+    },
+    {
+      "trait_type": "Element",
+      "value": "WATER"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 7
+    },
+    {
+      "trait_type": "Attack",
+      "value": 7
+    },
+    {
+      "trait_type": "Health",
+      "value": 7
+    }
+  ],
+  "properties": {
+    "cardId": 33,
+    "slug": "abyssal-leviathan",
+    "abilities": [
+      {
+        "name": "Undertow",
+        "text": "On play: freeze all enemy creatures for 1 turn.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 5000
+  }
+}

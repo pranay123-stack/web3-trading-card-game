@@ -1,0 +1,48 @@
+{
+  "name": "Vault Sentinel",
+  "description": "A standing ward that thickens your whole board.\n\nIt has guarded an empty vault for three hundred years. It has not noticed.",
+  "image": "/cards/vault-sentinel.svg",
+  "external_url": "https://aetherforge.example/cards/vault-sentinel",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "RARE"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "STRUCTURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 5
+    }
+  ],
+  "properties": {
+    "cardId": 7,
+    "slug": "vault-sentinel",
+    "abilities": [
+      {
+        "name": "Reinforce",
+        "text": "Aura: your other creatures have +0/+1.",
+        "trigger": "AURA"
+      }
+    ],
+    "maxSupply": 20000
+  }
+}

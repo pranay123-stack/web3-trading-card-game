@@ -1,0 +1,44 @@
+{
+  "name": "Verdant Surge",
+  "description": "The payoff the whole faction is building toward.\n\nOne season of growth, spent in a single afternoon.",
+  "image": "/cards/verdant-surge.svg",
+  "external_url": "https://aetherforge.example/cards/verdant-surge",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "EPIC"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "VERDANT"
+    },
+    {
+      "trait_type": "Element",
+      "value": "NATURE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 5
+    }
+  ],
+  "properties": {
+    "cardId": 25,
+    "slug": "verdant-surge",
+    "abilities": [
+      {
+        "name": "Verdant Surge",
+        "text": "Give your creatures +2/+1 permanently.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 5000
+  }
+}

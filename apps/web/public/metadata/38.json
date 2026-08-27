@@ -1,0 +1,52 @@
+{
+  "name": "Shieldbearer Adjutant",
+  "description": "Protects your best creature from the first answer.\n\n\"Sir, behind me.\" It is never a request.",
+  "image": "/cards/shieldbearer-adjutant.svg",
+  "external_url": "https://aetherforge.example/cards/shieldbearer-adjutant",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "IRONCLAD"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Attack",
+      "value": 2
+    },
+    {
+      "trait_type": "Health",
+      "value": 3
+    }
+  ],
+  "properties": {
+    "cardId": 38,
+    "slug": "shieldbearer-adjutant",
+    "abilities": [
+      {
+        "name": "Interpose",
+        "text": "On play: give a friendly creature Ward.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

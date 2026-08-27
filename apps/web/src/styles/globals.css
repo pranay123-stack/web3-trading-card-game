@@ -1,0 +1,228 @@
+@import 'tailwindcss';
+
+/**
+ * AetherForge design tokens.
+ *
+ * The palette is built around one idea: the interface is forged metal and cold
+ * stone, and the *cards* are the only thing that glows. Everything structural
+ * is desaturated obsidian and slate so that faction colour, rarity and card art
+ * carry all of the visual weight — which is what stops a card game UI from
+ * looking like a dashboard.
+ */
+@theme {
+  /* Structure */
+  --color-void: #06070b;
+  --color-obsidian: #0b0d14;
+  --color-slate-deep: #12151f;
+  --color-slate: #1a1e2b;
+  --color-slate-light: #252a3a;
+  --color-edge: #2f3547;
+  --color-edge-bright: #414962;
+
+  /* Ink */
+  --color-parchment: #ece7dc;
+  --color-muted: #9aa1b4;
+  --color-faint: #646c82;
+
+  /* Accents */
+  --color-ember: #e0651c;
+  --color-ember-bright: #ff9243;
+  --color-gold: #d9a441;
+  --color-gold-bright: #f5c76a;
+  --color-aether: #6aa9ff;
+  --color-vitality: #4fbf7a;
+  --color-danger: #e2564b;
+
+  /* Factions */
+  --color-faction-neutral: #8b93a7;
+  --color-faction-emberforge: #e0521c;
+  --color-faction-verdant: #3f9b52;
+  --color-faction-tideborn: #2b8fb8;
+  --color-faction-ironclad: #9aa4b2;
+  --color-faction-umbral: #8b5fc0;
+
+  /* Rarities */
+  --color-rarity-common: #9aa3b2;
+  --color-rarity-uncommon: #63c08a;
+  --color-rarity-rare: #4f9fe0;
+  --color-rarity-epic: #a870e8;
+  --color-rarity-legendary: #f0b64a;
+
+  /* Type */
+  --font-display: var(--font-cinzel), 'Georgia', 'Times New Roman', serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+
+  /* Motion — short and few. Animation is feedback here, not decoration. */
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-parchment);
+    font-family: var(--font-sans);
+    /* A faint forge-glow from below, so the page has a floor rather than being
+       a flat black rectangle. */
+    background-image:
+      radial-gradient(ellipse 120% 60% at 50% 100%, rgba(224, 101, 28, 0.07), transparent 60%),
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(106, 169, 255, 0.05), transparent 55%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+
+  /* A visible, high-contrast focus ring everywhere. Keyboard players are
+     players too, and a card game is unusable without one. */
+  :focus-visible {
+    outline: 2px solid var(--color-gold-bright);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: rgba(217, 164, 65, 0.3);
+  }
+
+  /* Respect the platform setting rather than assuming everyone wants motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Panels: the recurring "forged plate" surface. */
+  .panel {
+    background: linear-gradient(180deg, rgba(26, 30, 43, 0.9), rgba(11, 13, 20, 0.9));
+    border: 1px solid var(--color-edge);
+    border-radius: 0.75rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 32px -16px rgba(0, 0, 0, 0.9);
+  }
+
+  .panel-inset {
+    background: rgba(6, 7, 11, 0.6);
+    border: 1px solid rgba(47, 53, 71, 0.7);
+    border-radius: 0.5rem;
+  }
+
+  .hairline {
+    border-color: var(--color-edge);
+  }
+
+  /* A thin gold rule used under section headings. */
+  .rule-gold {
+    background: linear-gradient(90deg, var(--color-gold), transparent);
+    height: 1px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-edge-bright) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--color-edge-bright);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Animations
+   Kept deliberately few. Each one exists to answer a question the player would
+   otherwise have to ask: did that land, whose turn is it, did I win.
+   --------------------------------------------------------------------------- */
+
+@keyframes af-card-draw {
+  from { opacity: 0; transform: translateY(28px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes af-damage-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes af-float-up {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-38px) scale(1.25); }
+}
+
+@keyframes af-pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.5); }
+  70%  { box-shadow: 0 0 0 12px rgba(217, 164, 65, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 164, 65, 0); }
+}
+
+@keyframes af-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes af-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes af-victory {
+  0%   { opacity: 0; transform: scale(0.85); }
+  55%  { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes af-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-card-draw { animation: af-card-draw 0.32s var(--ease-settle) both; }
+.animate-damage { animation: af-damage-shake 0.32s var(--ease-snap); }
+.animate-float-up { animation: af-float-up 0.9s var(--ease-settle) forwards; }
+.animate-pulse-ring { animation: af-pulse-ring 1.8s var(--ease-settle) infinite; }
+.animate-fade-in { animation: af-fade-in 0.25s var(--ease-settle) both; }
+.animate-rise-in { animation: af-rise-in 0.35s var(--ease-settle) both; }
+.animate-victory { animation: af-victory 0.5s var(--ease-settle) both; }
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-slate) 25%,
+    var(--color-slate-light) 50%,
+    var(--color-slate) 75%
+  );
+  background-size: 200% 100%;
+  animation: af-shimmer 1.4s linear infinite;
+}

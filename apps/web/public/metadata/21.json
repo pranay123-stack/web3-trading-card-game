@@ -1,0 +1,44 @@
+{
+  "name": "Grovecall",
+  "description": "Two bodies for two energy — fuel for every Verdant payoff.\n\nThe grove does not send heroes. It sends numbers.",
+  "image": "/cards/grovecall.svg",
+  "external_url": "https://aetherforge.example/cards/grovecall",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "VERDANT"
+    },
+    {
+      "trait_type": "Element",
+      "value": "NATURE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    }
+  ],
+  "properties": {
+    "cardId": 21,
+    "slug": "grovecall",
+    "abilities": [
+      {
+        "name": "Grovecall",
+        "text": "Summon two 1/1 Saplings.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

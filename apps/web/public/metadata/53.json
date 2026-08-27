@@ -1,0 +1,44 @@
+{
+  "name": "Quartermaster Ledger",
+  "description": "Turns a full hand into a cheaper one.\n\nEvery campaign is won twice: once in the field, once in the accounts.",
+  "image": "/cards/quartermaster-ledger.svg",
+  "external_url": "https://aetherforge.example/cards/quartermaster-ledger",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "ARCANE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 1
+    }
+  ],
+  "properties": {
+    "cardId": 53,
+    "slug": "quartermaster-ledger",
+    "abilities": [
+      {
+        "name": "Requisition",
+        "text": "Reduce the cost of every card in your hand by 1, to a minimum of 0.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

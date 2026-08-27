@@ -1,0 +1,50 @@
+{
+  "name": "Tidepool Sprite",
+  "description": "A cheap blocker that spells cannot remove.\n\nHard to hit, harder to care about, impossible to ignore by turn nine.",
+  "image": "/cards/tidepool-sprite.svg",
+  "external_url": "https://aetherforge.example/cards/tidepool-sprite",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "TIDEBORN"
+    },
+    {
+      "trait_type": "Element",
+      "value": "WATER"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 1
+    },
+    {
+      "trait_type": "Attack",
+      "value": 1
+    },
+    {
+      "trait_type": "Health",
+      "value": 3
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "ELUSIVE"
+    }
+  ],
+  "properties": {
+    "cardId": 27,
+    "slug": "tidepool-sprite",
+    "abilities": [],
+    "maxSupply": 100000
+  }
+}

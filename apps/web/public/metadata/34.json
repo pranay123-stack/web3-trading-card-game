@@ -1,0 +1,57 @@
+{
+  "name": "Nerezza, Voice of the Deep",
+  "description": "Locks down one threat every single turn.\n\n\"Speak, and the deep answers. Keep speaking, and it arrives.\"",
+  "image": "/cards/nerezza-voice-of-the-deep.svg",
+  "external_url": "https://aetherforge.example/cards/nerezza-voice-of-the-deep",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "LEGENDARY"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "TIDEBORN"
+    },
+    {
+      "trait_type": "Element",
+      "value": "WATER"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 6
+    },
+    {
+      "trait_type": "Attack",
+      "value": 5
+    },
+    {
+      "trait_type": "Health",
+      "value": 6
+    }
+  ],
+  "properties": {
+    "cardId": 34,
+    "slug": "nerezza-voice-of-the-deep",
+    "abilities": [
+      {
+        "name": "Tidecall",
+        "text": "On play: draw a card.",
+        "trigger": "ON_PLAY"
+      },
+      {
+        "name": "Voice of the Deep",
+        "text": "At the start of your turn: freeze a random enemy creature for 1 turn.",
+        "trigger": "ON_TURN_START"
+      }
+    ],
+    "maxSupply": 1000
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Pyre Rite",
+  "description": "Removal that also pushes the game toward lethal.\n\nBurning is not an event. It is a schedule.",
+  "image": "/cards/pyre-rite.svg",
+  "external_url": "https://aetherforge.example/cards/pyre-rite",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "RARE"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "EMBERFORGE"
+    },
+    {
+      "trait_type": "Element",
+      "value": "FIRE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    }
+  ],
+  "properties": {
+    "cardId": 16,
+    "slug": "pyre-rite",
+    "abilities": [
+      {
+        "name": "Pyre Rite",
+        "text": "Apply Burn 3 to a chosen creature and deal 2 damage to the enemy hero. Burn deals its value at the end of that creature turn, then weakens by 1.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 20000
+  }
+}

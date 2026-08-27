@@ -1,0 +1,44 @@
+{
+  "name": "Grave Whisper",
+  "description": "Clean removal for anything short of a finisher.\n\nIt only takes one syllable, said correctly.",
+  "image": "/cards/grave-whisper.svg",
+  "external_url": "https://aetherforge.example/cards/grave-whisper",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "RARE"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "UMBRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "SHADOW"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 4
+    }
+  ],
+  "properties": {
+    "cardId": 47,
+    "slug": "grave-whisper",
+    "abilities": [
+      {
+        "name": "Grave Whisper",
+        "text": "Destroy a chosen enemy creature with 5 or less attack.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 20000
+  }
+}

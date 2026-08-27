@@ -1,0 +1,54 @@
+{
+  "name": "Venomfang Lurker",
+  "description": "Kills anything it touches, and cannot be answered profitably.\n\nTwo grams. That is the entire dose, and the entire argument.",
+  "image": "/cards/venomfang-lurker.svg",
+  "external_url": "https://aetherforge.example/cards/venomfang-lurker",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "UMBRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "SHADOW"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Attack",
+      "value": 2
+    },
+    {
+      "trait_type": "Health",
+      "value": 3
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "VENOM"
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "STEALTH"
+    }
+  ],
+  "properties": {
+    "cardId": 46,
+    "slug": "venomfang-lurker",
+    "abilities": [],
+    "maxSupply": 50000
+  }
+}

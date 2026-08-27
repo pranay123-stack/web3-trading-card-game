@@ -1,0 +1,56 @@
+{
+  "name": "Vareth Ironsworn",
+  "description": "Blanks the next removal spell aimed at each of your other creatures.\n\n\"Iron is a promise you can hold.\"",
+  "image": "/cards/vareth-ironsworn.svg",
+  "external_url": "https://aetherforge.example/cards/vareth-ironsworn",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "LEGENDARY"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "IRONCLAD"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 7
+    },
+    {
+      "trait_type": "Attack",
+      "value": 5
+    },
+    {
+      "trait_type": "Health",
+      "value": 8
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    }
+  ],
+  "properties": {
+    "cardId": 42,
+    "slug": "vareth-ironsworn",
+    "abilities": [
+      {
+        "name": "Shield Wall",
+        "text": "On play: give your other creatures Ward.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 1000
+  }
+}

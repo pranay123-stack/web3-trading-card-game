@@ -1,0 +1,44 @@
+{
+  "name": "Riptide Ritual",
+  "description": "A pseudo-wipe: the enemy board stops working for two turns.\n\nThe sea takes a breath in. Everything waits for it to breathe out.",
+  "image": "/cards/riptide-ritual.svg",
+  "external_url": "https://aetherforge.example/cards/riptide-ritual",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "RARE"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "TIDEBORN"
+    },
+    {
+      "trait_type": "Element",
+      "value": "WATER"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 4
+    }
+  ],
+  "properties": {
+    "cardId": 32,
+    "slug": "riptide-ritual",
+    "abilities": [
+      {
+        "name": "Riptide Ritual",
+        "text": "Freeze all enemy creatures for 2 turns.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 20000
+  }
+}

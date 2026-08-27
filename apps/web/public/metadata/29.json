@@ -1,0 +1,52 @@
+{
+  "name": "Current Reader",
+  "description": "A body that replaces itself.\n\n\"The tide already told me how this ends.\"",
+  "image": "/cards/current-reader.svg",
+  "external_url": "https://aetherforge.example/cards/current-reader",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "TIDEBORN"
+    },
+    {
+      "trait_type": "Element",
+      "value": "WATER"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Attack",
+      "value": 2
+    },
+    {
+      "trait_type": "Health",
+      "value": 4
+    }
+  ],
+  "properties": {
+    "cardId": 29,
+    "slug": "current-reader",
+    "abilities": [
+      {
+        "name": "Read the Current",
+        "text": "On play: draw a card.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

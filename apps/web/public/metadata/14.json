@@ -1,0 +1,52 @@
+{
+  "name": "Flame Herald",
+  "description": "Punishes wide, fragile boards, and advances the clock.\n\nHeralds arrive before the army. So does the smoke.",
+  "image": "/cards/flame-herald.svg",
+  "external_url": "https://aetherforge.example/cards/flame-herald",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "EMBERFORGE"
+    },
+    {
+      "trait_type": "Element",
+      "value": "FIRE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Attack",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 3
+    }
+  ],
+  "properties": {
+    "cardId": 14,
+    "slug": "flame-herald",
+    "abilities": [
+      {
+        "name": "Cinder Wash",
+        "text": "On play: deal 1 damage to all enemy creatures and 1 to the enemy hero.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

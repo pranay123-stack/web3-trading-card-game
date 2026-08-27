@@ -1,0 +1,100 @@
+name: E2E
+
+# The end-to-end suite needs a chain, a database, a server and a browser, so it
+# runs separately from the fast CI job rather than blocking every push.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'
+
+jobs:
+  e2e:
+    name: Player journey
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: aetherforge
+          POSTGRES_PASSWORD: aetherforge
+          POSTGRES_DB: aetherforge
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U aetherforge"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://aetherforge:aetherforge@127.0.0.1:5432/aetherforge?schema=public
+      REDIS_URL: redis://127.0.0.1:6379
+      JWT_SECRET: ci-secret-value-that-is-long-enough-0123456789
+      RPC_URL: http://127.0.0.1:8545
+      CHAIN_ID: '31337'
+      BOT_FALLBACK_SECONDS: '5'
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: pnpm }
+      - uses: foundry-rs/foundry-toolchain@v1
+
+      - run: pnpm install --frozen-lockfile
+      - run: forge build
+        working-directory: packages/contracts
+
+      - name: Start a local chain
+        run: |
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent &
+          for _ in $(seq 1 30); do cast chain-id --rpc-url http://127.0.0.1:8545 && break; sleep 1; done
+
+      - name: Deploy contracts
+        run: pnpm chain:deploy:local
+
+      - run: pnpm build:packages
+
+      - name: Load the deployed addresses into the environment
+        run: |
+          node -e '
+            const d = require("./packages/contracts/deployments/31337.json").contracts;
+            const fs = require("fs");
+            fs.appendFileSync(process.env.GITHUB_ENV, [
+              `CARD_COLLECTION_ADDRESS=${d.CardCollection}`,
+              `MARKETPLACE_ADDRESS=${d.CardMarketplace}`,
+              `REWARD_DISTRIBUTOR_ADDRESS=${d.RewardDistributor}`,
+              "VOUCHER_SIGNER_PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
+              "",
+            ].join("\n"));
+          '
+
+      - name: Migrate and seed
+        run: |
+          pnpm --filter @aetherforge/server db:deploy
+          pnpm --filter @aetherforge/server db:seed
+
+      - name: Start the API server
+        run: |
+          pnpm --filter @aetherforge/server build
+          node apps/server/dist/index.js &
+          for _ in $(seq 1 30); do curl -sf http://127.0.0.1:4200/health && break; sleep 1; done
+
+      - name: Install the browser
+        run: pnpm --filter @aetherforge/web exec playwright install --with-deps chromium
+
+      - name: Run the suite
+        run: pnpm --filter @aetherforge/web test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          retention-days: 7

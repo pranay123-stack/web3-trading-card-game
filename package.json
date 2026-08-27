@@ -1,0 +1,46 @@
+{
+  "name": "aetherforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AetherForge \u2014 a production-grade Web3 trading card game (hybrid on-chain ownership / off-chain authoritative gameplay).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11.0",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "build": "pnpm -r --filter=./packages/** build && pnpm --filter @aetherforge/server build && pnpm --filter @aetherforge/web build",
+    "build:packages": "pnpm -r --filter=./packages/** build",
+    "dev": "pnpm build:packages && concurrently -n server,web -c cyan,magenta \"pnpm --filter @aetherforge/server dev\" \"pnpm --filter @aetherforge/web dev\"",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,sol,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md,yml,yaml}\"",
+    "test": "pnpm test:unit && pnpm test:contracts",
+    "test:unit": "pnpm --filter @aetherforge/engine test && pnpm --filter @aetherforge/cards test && pnpm --filter @aetherforge/shared test && pnpm --filter @aetherforge/server test && pnpm --filter @aetherforge/web test",
+    "test:engine": "pnpm --filter @aetherforge/engine test",
+    "test:server": "pnpm --filter @aetherforge/server test",
+    "test:web": "pnpm --filter @aetherforge/web test",
+    "test:contracts": "pnpm --filter @aetherforge/contracts test",
+    "test:e2e": "pnpm --filter @aetherforge/web test:e2e",
+    "db:up": "docker compose -f infra/docker-compose.yml up -d",
+    "db:down": "docker compose -f infra/docker-compose.yml down",
+    "db:migrate": "pnpm --filter @aetherforge/server db:migrate",
+    "db:seed": "pnpm --filter @aetherforge/server db:seed",
+    "db:studio": "pnpm --filter @aetherforge/server db:studio",
+    "chain:node": "pnpm --filter @aetherforge/contracts node",
+    "chain:deploy:local": "pnpm --filter @aetherforge/contracts deploy:local",
+    "verify:all": "bash scripts/verify-all.sh"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "concurrently": "10.0.5",
+    "eslint": "9.39.5",
+    "prettier": "3.9.6",
+    "prettier-plugin-solidity": "2.4.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.68.0",
+    "@eslint/js": "9.39.5"
+  }
+}

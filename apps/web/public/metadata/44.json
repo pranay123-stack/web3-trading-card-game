@@ -1,0 +1,52 @@
+{
+  "name": "Nightblade Cultist",
+  "description": "Dying is part of the plan.\n\nThe Covenant considers death a lateral move.",
+  "image": "/cards/nightblade-cultist.svg",
+  "external_url": "https://aetherforge.example/cards/nightblade-cultist",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "UMBRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "SHADOW"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Attack",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 3
+    }
+  ],
+  "properties": {
+    "cardId": 44,
+    "slug": "nightblade-cultist",
+    "abilities": [
+      {
+        "name": "Final Rite",
+        "text": "On death: deal 1 damage to the enemy hero and summon a 2/1 Shade.",
+        "trigger": "ON_DEATH"
+      }
+    ],
+    "maxSupply": 100000
+  }
+}

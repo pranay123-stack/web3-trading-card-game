@@ -1,0 +1,44 @@
+{
+  "name": "Wildgrowth",
+  "description": "Makes one creature genuinely threatening.\n\nGrowth is not gentle. Ask any tree what it displaced.",
+  "image": "/cards/wildgrowth.svg",
+  "external_url": "https://aetherforge.example/cards/wildgrowth",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "VERDANT"
+    },
+    {
+      "trait_type": "Element",
+      "value": "NATURE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    }
+  ],
+  "properties": {
+    "cardId": 23,
+    "slug": "wildgrowth",
+    "abilities": [
+      {
+        "name": "Wildgrowth",
+        "text": "Give a friendly creature +2/+2 permanently.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

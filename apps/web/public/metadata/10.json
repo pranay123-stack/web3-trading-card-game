@@ -1,0 +1,60 @@
+{
+  "name": "Auronis, the Unbroken",
+  "description": "A late-game anchor that stabilises a losing race.\n\n\"I have been broken. It did not take.\"",
+  "image": "/cards/auronis-the-unbroken.svg",
+  "external_url": "https://aetherforge.example/cards/auronis-the-unbroken",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "LEGENDARY"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "LIGHT"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 7
+    },
+    {
+      "trait_type": "Attack",
+      "value": 6
+    },
+    {
+      "trait_type": "Health",
+      "value": 6
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "WARD"
+    }
+  ],
+  "properties": {
+    "cardId": 10,
+    "slug": "auronis-the-unbroken",
+    "abilities": [
+      {
+        "name": "Unyielding Light",
+        "text": "On play: restore 4 health to your hero.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 1000
+  }
+}

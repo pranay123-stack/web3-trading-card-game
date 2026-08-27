@@ -1,0 +1,56 @@
+{
+  "name": "Glacial Warden",
+  "description": "Punishes anything that attacks into it.\n\nThe cold does not block. It collects.",
+  "image": "/cards/glacial-warden.svg",
+  "external_url": "https://aetherforge.example/cards/glacial-warden",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "TIDEBORN"
+    },
+    {
+      "trait_type": "Element",
+      "value": "WATER"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 4
+    },
+    {
+      "trait_type": "Attack",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 5
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    }
+  ],
+  "properties": {
+    "cardId": 30,
+    "slug": "glacial-warden",
+    "abilities": [
+      {
+        "name": "Hoarfrost",
+        "text": "When this takes damage from a creature: freeze that creature for 1 turn.",
+        "trigger": "ON_DAMAGED"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

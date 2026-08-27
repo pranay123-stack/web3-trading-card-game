@@ -1,0 +1,52 @@
+{
+  "name": "Malachar the Covetous",
+  "description": "Takes their best mid-cost threat and keeps it.\n\n\"What is yours is, on closer inspection, mine.\"",
+  "image": "/cards/malachar-the-covetous.svg",
+  "external_url": "https://aetherforge.example/cards/malachar-the-covetous",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "LEGENDARY"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "UMBRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "SHADOW"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 8
+    },
+    {
+      "trait_type": "Attack",
+      "value": 6
+    },
+    {
+      "trait_type": "Health",
+      "value": 6
+    }
+  ],
+  "properties": {
+    "cardId": 50,
+    "slug": "malachar-the-covetous",
+    "abilities": [
+      {
+        "name": "Covet",
+        "text": "On play: take control of a chosen enemy creature that costs 5 or less.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 1000
+  }
+}

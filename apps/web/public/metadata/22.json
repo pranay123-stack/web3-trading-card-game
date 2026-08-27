@@ -1,0 +1,52 @@
+{
+  "name": "Bloomwarden",
+  "description": "Turns chip damage into a temporary problem.\n\nWounds close. Grudges do not.",
+  "image": "/cards/bloomwarden.svg",
+  "external_url": "https://aetherforge.example/cards/bloomwarden",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "VERDANT"
+    },
+    {
+      "trait_type": "Element",
+      "value": "NATURE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 4
+    },
+    {
+      "trait_type": "Attack",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 5
+    }
+  ],
+  "properties": {
+    "cardId": 22,
+    "slug": "bloomwarden",
+    "abilities": [
+      {
+        "name": "Second Bloom",
+        "text": "Aura: your other creatures have Regenerate.",
+        "trigger": "AURA"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

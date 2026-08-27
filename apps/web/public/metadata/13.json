@@ -1,0 +1,44 @@
+{
+  "name": "Scorch",
+  "description": "Flexible removal, or the last 3 damage to the face.\n\nThe cheapest answer in the Emberforge catalogue, and the loudest.",
+  "image": "/cards/scorch.svg",
+  "external_url": "https://aetherforge.example/cards/scorch",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "EMBERFORGE"
+    },
+    {
+      "trait_type": "Element",
+      "value": "FIRE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    }
+  ],
+  "properties": {
+    "cardId": 13,
+    "slug": "scorch",
+    "abilities": [
+      {
+        "name": "Scorch",
+        "text": "Deal 3 damage to any target.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Gloom Stalker",
+  "description": "Cannot be blocked or targeted until it strikes.\n\nYou do not see it arrive. You see the aftermath and infer.",
+  "image": "/cards/gloom-stalker.svg",
+  "external_url": "https://aetherforge.example/cards/gloom-stalker",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "UMBRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "SHADOW"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    },
+    {
+      "trait_type": "Attack",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 2
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "STEALTH"
+    }
+  ],
+  "properties": {
+    "cardId": 43,
+    "slug": "gloom-stalker",
+    "abilities": [],
+    "maxSupply": 100000
+  }
+}

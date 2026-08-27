@@ -1,0 +1,39 @@
+name: aetherforge
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aetherforge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: aetherforge
+      POSTGRES_PASSWORD: aetherforge
+      POSTGRES_DB: aetherforge
+    ports:
+      - '5480:5432'
+    volumes:
+      - aetherforge-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aetherforge -d aetherforge']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: aetherforge-redis
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '6390:6379'
+    volumes:
+      - aetherforge-redisdata:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  aetherforge-pgdata:
+  aetherforge-redisdata:

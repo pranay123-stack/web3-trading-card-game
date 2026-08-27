@@ -1,0 +1,50 @@
+{
+  "name": "Cinder Imp",
+  "description": "Attacks the turn it lands.\n\nBorn from a spark, dead by supper. It does not mind.",
+  "image": "/cards/cinder-imp.svg",
+  "external_url": "https://aetherforge.example/cards/cinder-imp",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "EMBERFORGE"
+    },
+    {
+      "trait_type": "Element",
+      "value": "FIRE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    },
+    {
+      "trait_type": "Attack",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 2
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "SWIFT"
+    }
+  ],
+  "properties": {
+    "cardId": 11,
+    "slug": "cinder-imp",
+    "abilities": [],
+    "maxSupply": 100000
+  }
+}

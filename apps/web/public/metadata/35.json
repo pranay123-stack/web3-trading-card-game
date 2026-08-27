@@ -1,0 +1,50 @@
+{
+  "name": "Ironclad Recruit",
+  "description": "An early blocker that survives two-power attacks.\n\nIssued a shield, a helmet, and no further explanation.",
+  "image": "/cards/ironclad-recruit.svg",
+  "external_url": "https://aetherforge.example/cards/ironclad-recruit",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "IRONCLAD"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    },
+    {
+      "trait_type": "Attack",
+      "value": 2
+    },
+    {
+      "trait_type": "Health",
+      "value": 3
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    }
+  ],
+  "properties": {
+    "cardId": 35,
+    "slug": "ironclad-recruit",
+    "abilities": [],
+    "maxSupply": 100000
+  }
+}

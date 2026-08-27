@@ -1,0 +1,52 @@
+{
+  "name": "Shadow Broker",
+  "description": "Trades a card out of their hand for one into yours.\n\nHe deals exclusively in things people would rather not have discussed.",
+  "image": "/cards/shadow-broker.svg",
+  "external_url": "https://aetherforge.example/cards/shadow-broker",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "RARE"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "UMBRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "SHADOW"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 5
+    },
+    {
+      "trait_type": "Attack",
+      "value": 4
+    },
+    {
+      "trait_type": "Health",
+      "value": 5
+    }
+  ],
+  "properties": {
+    "cardId": 48,
+    "slug": "shadow-broker",
+    "abilities": [
+      {
+        "name": "Insider Deal",
+        "text": "On play: your opponent discards a random card, then you draw a card.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 20000
+  }
+}

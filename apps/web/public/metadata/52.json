@@ -1,0 +1,44 @@
+{
+  "name": "Sundering Word",
+  "description": "Answers a buffed threat without needing to out-damage it.\n\nOne word, spoken backwards, and the enchantment forgets itself.",
+  "image": "/cards/sundering-word.svg",
+  "external_url": "https://aetherforge.example/cards/sundering-word",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "ARCANE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    }
+  ],
+  "properties": {
+    "cardId": 52,
+    "slug": "sundering-word",
+    "abilities": [
+      {
+        "name": "Sundering Word",
+        "text": "Silence a chosen creature: it loses its keywords, abilities and buffs.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

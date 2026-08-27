@@ -1,0 +1,44 @@
+{
+  "name": "Soul Tithe",
+  "description": "Cards now, health later.\n\nThe Covenant does not lend. It advances against collateral.",
+  "image": "/cards/soul-tithe.svg",
+  "external_url": "https://aetherforge.example/cards/soul-tithe",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "UMBRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "SHADOW"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    }
+  ],
+  "properties": {
+    "cardId": 45,
+    "slug": "soul-tithe",
+    "abilities": [
+      {
+        "name": "Soul Tithe",
+        "text": "Draw 2 cards. Deal 1 damage to your own hero.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

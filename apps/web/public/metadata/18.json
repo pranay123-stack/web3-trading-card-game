@@ -1,0 +1,52 @@
+{
+  "name": "Ignarrok, Emberforge Tyrant",
+  "description": "A board wipe attached to an eight-mana body.\n\n\"Bring me something that burns.\" Everything burns.",
+  "image": "/cards/ignarrok-emberforge-tyrant.svg",
+  "external_url": "https://aetherforge.example/cards/ignarrok-emberforge-tyrant",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "LEGENDARY"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "EMBERFORGE"
+    },
+    {
+      "trait_type": "Element",
+      "value": "FIRE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 8
+    },
+    {
+      "trait_type": "Attack",
+      "value": 8
+    },
+    {
+      "trait_type": "Health",
+      "value": 8
+    }
+  ],
+  "properties": {
+    "cardId": 18,
+    "slug": "ignarrok-emberforge-tyrant",
+    "abilities": [
+      {
+        "name": "Eruption",
+        "text": "On play: deal 4 damage to all enemy creatures.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 1000
+  }
+}

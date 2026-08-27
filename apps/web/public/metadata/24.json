@@ -1,0 +1,56 @@
+{
+  "name": "Ancient Oakheart",
+  "description": "A taunt that also lifts the board out of sweeper range.\n\nIt remembers when the mountain was a hill.",
+  "image": "/cards/ancient-oakheart.svg",
+  "external_url": "https://aetherforge.example/cards/ancient-oakheart",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "RARE"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "VERDANT"
+    },
+    {
+      "trait_type": "Element",
+      "value": "NATURE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 6
+    },
+    {
+      "trait_type": "Attack",
+      "value": 5
+    },
+    {
+      "trait_type": "Health",
+      "value": 7
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    }
+  ],
+  "properties": {
+    "cardId": 24,
+    "slug": "ancient-oakheart",
+    "abilities": [
+      {
+        "name": "Deep Roots",
+        "text": "On play: give your other creatures +0/+2.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 20000
+  }
+}

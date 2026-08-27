@@ -1,0 +1,52 @@
+{
+  "name": "Aether Adept",
+  "description": "Removes a small blocker on the way in.\n\n\"Precision is cheaper than power.\"",
+  "image": "/cards/aether-adept.svg",
+  "external_url": "https://aetherforge.example/cards/aether-adept",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "ARCANE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Attack",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 2
+    }
+  ],
+  "properties": {
+    "cardId": 6,
+    "slug": "aether-adept",
+    "abilities": [
+      {
+        "name": "Arc Bolt",
+        "text": "On play: deal 1 damage to a chosen enemy creature.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

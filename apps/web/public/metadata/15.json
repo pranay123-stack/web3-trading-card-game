@@ -1,0 +1,52 @@
+{
+  "name": "Magma Hurler",
+  "description": "Every swing also chips the enemy hero.\n\nIt does not aim. It simply throws in the general direction of victory.",
+  "image": "/cards/magma-hurler.svg",
+  "external_url": "https://aetherforge.example/cards/magma-hurler",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "EMBERFORGE"
+    },
+    {
+      "trait_type": "Element",
+      "value": "FIRE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 4
+    },
+    {
+      "trait_type": "Attack",
+      "value": 4
+    },
+    {
+      "trait_type": "Health",
+      "value": 4
+    }
+  ],
+  "properties": {
+    "cardId": 15,
+    "slug": "magma-hurler",
+    "abilities": [
+      {
+        "name": "Overthrow",
+        "text": "Whenever this attacks: deal 1 damage to the enemy hero.",
+        "trigger": "ON_ATTACK"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

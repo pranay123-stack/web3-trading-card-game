@@ -1,0 +1,52 @@
+{
+  "name": "Relic Hunter",
+  "description": "Arrives with something useful in her pack.\n\n\"Tombs are just libraries that bite.\"",
+  "image": "/cards/relic-hunter.svg",
+  "external_url": "https://aetherforge.example/cards/relic-hunter",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "ARCANE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Attack",
+      "value": 2
+    },
+    {
+      "trait_type": "Health",
+      "value": 3
+    }
+  ],
+  "properties": {
+    "cardId": 5,
+    "slug": "relic-hunter",
+    "abilities": [
+      {
+        "name": "Salvage",
+        "text": "On play: draw a card.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

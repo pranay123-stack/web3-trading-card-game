@@ -1,0 +1,52 @@
+{
+  "name": "Plaguebearer",
+  "description": "A delayed board wipe that goes around Ward.\n\nIt was a courier once. It still delivers, reliably, on schedule.",
+  "image": "/cards/plaguebearer.svg",
+  "external_url": "https://aetherforge.example/cards/plaguebearer",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "EPIC"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "UMBRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "SHADOW"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 5
+    },
+    {
+      "trait_type": "Attack",
+      "value": 4
+    },
+    {
+      "trait_type": "Health",
+      "value": 5
+    }
+  ],
+  "properties": {
+    "cardId": 49,
+    "slug": "plaguebearer",
+    "abilities": [
+      {
+        "name": "Contagion",
+        "text": "On play: apply Poison 2 to all enemy creatures. Poison deals its value at the start of that creature turn and does not weaken.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 5000
+  }
+}

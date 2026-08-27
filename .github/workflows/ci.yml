@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # A CI-only secret. The server refuses to start in production with a value
+  # that looks like an example, so this can never leak into a real deployment.
+  JWT_SECRET: ci-secret-value-that-is-long-enough-0123456789
+  DATABASE_URL: postgresql://aetherforge:aetherforge@127.0.0.1:5432/aetherforge_test?schema=public
+  REDIS_URL: redis://127.0.0.1:6379
+  CARD_COLLECTION_ADDRESS: '0x5FbDB2315678afecb367f032d93F642f64180aa3'
+  MARKETPLACE_ADDRESS: '0x5FC8d32690cc91D4c39d9d3abcBD16989F875707'
+  REWARD_DISTRIBUTOR_ADDRESS: '0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9'
+  VOUCHER_SIGNER_PRIVATE_KEY: '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80'
+  INDEXER_ENABLED: 'false'
+
+jobs:
+  contracts:
+    name: Contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Build
+        run: forge build --sizes
+        working-directory: packages/contracts
+      - name: Test (with extra fuzz runs)
+        run: FOUNDRY_PROFILE=ci forge test -vv
+        working-directory: packages/contracts
+      - name: Coverage
+        run: forge coverage --report summary
+        working-directory: packages/contracts
+
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: aetherforge
+          POSTGRES_PASSWORD: aetherforge
+          POSTGRES_DB: aetherforge_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U aetherforge"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The contract ABIs are a build input for the shared package.
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: forge build
+        working-directory: packages/contracts
+
+      - run: pnpm build:packages
+      - run: pnpm -r typecheck
+      - run: pnpm exec eslint packages apps
+      - run: pnpm format:check
+
+      - name: Prepare the test database
+        run: pnpm --filter @aetherforge/server db:deploy
+
+      - name: Unit and integration tests
+        run: |
+          pnpm --filter @aetherforge/cards test
+          pnpm --filter @aetherforge/engine test
+          pnpm --filter @aetherforge/shared test
+          pnpm --filter @aetherforge/web test
+          pnpm --filter @aetherforge/server test
+
+      - name: Production build
+        run: |
+          pnpm --filter @aetherforge/server build
+          pnpm --filter @aetherforge/web build

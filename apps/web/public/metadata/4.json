@@ -1,0 +1,46 @@
+{
+  "name": "Sellsword Captain",
+  "description": "Reliable mid-game pressure with no strings attached.\n\nShe has fought under six banners and buried five of them.",
+  "image": "/cards/sellsword-captain.svg",
+  "external_url": "https://aetherforge.example/cards/sellsword-captain",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 4
+    },
+    {
+      "trait_type": "Attack",
+      "value": 4
+    },
+    {
+      "trait_type": "Health",
+      "value": 4
+    }
+  ],
+  "properties": {
+    "cardId": 4,
+    "slug": "sellsword-captain",
+    "abilities": [],
+    "maxSupply": 100000
+  }
+}

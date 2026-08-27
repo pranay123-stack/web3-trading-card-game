@@ -1,0 +1,57 @@
+{
+  "name": "Sylvaeth, Root of the World",
+  "description": "Rebuilds a swept board while making it bigger.\n\nCut it down and you have merely pruned.",
+  "image": "/cards/sylvaeth-root-of-the-world.svg",
+  "external_url": "https://aetherforge.example/cards/sylvaeth-root-of-the-world",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "LEGENDARY"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "VERDANT"
+    },
+    {
+      "trait_type": "Element",
+      "value": "NATURE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 7
+    },
+    {
+      "trait_type": "Attack",
+      "value": 6
+    },
+    {
+      "trait_type": "Health",
+      "value": 6
+    }
+  ],
+  "properties": {
+    "cardId": 26,
+    "slug": "sylvaeth-root-of-the-world",
+    "abilities": [
+      {
+        "name": "World Root",
+        "text": "Aura: your other creatures have +1/+1.",
+        "trigger": "AURA"
+      },
+      {
+        "name": "Endless Sprouting",
+        "text": "At the start of your turn: summon a 1/1 Sapling.",
+        "trigger": "ON_TURN_START"
+      }
+    ],
+    "maxSupply": 1000
+  }
+}

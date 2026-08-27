@@ -1,0 +1,54 @@
+{
+  "name": "Colossus Frame",
+  "description": "The hardest single body in the set to remove.\n\nThe pilot seat is empty. It has been for some time.",
+  "image": "/cards/colossus-frame.svg",
+  "external_url": "https://aetherforge.example/cards/colossus-frame",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "EPIC"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "IRONCLAD"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 6
+    },
+    {
+      "trait_type": "Attack",
+      "value": 4
+    },
+    {
+      "trait_type": "Health",
+      "value": 6
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "WARD"
+    }
+  ],
+  "properties": {
+    "cardId": 41,
+    "slug": "colossus-frame",
+    "abilities": [],
+    "maxSupply": 5000
+  }
+}

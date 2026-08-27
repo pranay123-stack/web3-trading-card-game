@@ -1,0 +1,44 @@
+{
+  "name": "Frostbind",
+  "description": "Buys a turn against the biggest threat on the board.\n\nNot dead. Merely scheduled for later.",
+  "image": "/cards/frostbind.svg",
+  "external_url": "https://aetherforge.example/cards/frostbind",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "TIDEBORN"
+    },
+    {
+      "trait_type": "Element",
+      "value": "WATER"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    }
+  ],
+  "properties": {
+    "cardId": 28,
+    "slug": "frostbind",
+    "abilities": [
+      {
+        "name": "Frostbind",
+        "text": "Deal 1 damage to a chosen enemy creature and freeze it for 1 turn.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 100000
+  }
+}

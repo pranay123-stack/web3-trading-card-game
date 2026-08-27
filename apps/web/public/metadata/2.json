@@ -1,0 +1,50 @@
+{
+  "name": "Hearthwarden",
+  "description": "Stands in the doorway so nobody else has to.\n\n\"The fire stays lit. That is the whole of the oath.\"",
+  "image": "/cards/hearthwarden.svg",
+  "external_url": "https://aetherforge.example/cards/hearthwarden",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "LIGHT"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    },
+    {
+      "trait_type": "Attack",
+      "value": 1
+    },
+    {
+      "trait_type": "Health",
+      "value": 4
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    }
+  ],
+  "properties": {
+    "cardId": 2,
+    "slug": "hearthwarden",
+    "abilities": [],
+    "maxSupply": 100000
+  }
+}

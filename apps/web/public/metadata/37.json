@@ -1,0 +1,50 @@
+{
+  "name": "Forge Plating",
+  "description": "Turns any body into a wall that hits back.\n\nFitted in the field, by someone who has done it a thousand times.",
+  "image": "/cards/forge-plating.svg",
+  "external_url": "https://aetherforge.example/cards/forge-plating",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "EQUIPMENT"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "IRONCLAD"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 2
+    },
+    {
+      "trait_type": "Attack",
+      "value": 1
+    },
+    {
+      "trait_type": "Health",
+      "value": 2
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    }
+  ],
+  "properties": {
+    "cardId": 37,
+    "slug": "forge-plating",
+    "abilities": [],
+    "maxSupply": 50000
+  }
+}

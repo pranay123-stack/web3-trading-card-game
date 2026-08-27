@@ -1,0 +1,533 @@
+// AetherForge relational schema.
+//
+// Two rules shape this file:
+//
+//  1. Anything the chain owns is a *projection* here, never a source of truth.
+//     `CardOwnership`, `MarketplaceListing` and `MarketplaceSale` are written
+//     only by the indexer, from event logs, and can be rebuilt from scratch by
+//     replaying from `IndexerCursor.startBlock`.
+//
+//  2. Anything the server owns is authoritative and never accepts a client's
+//     word for it. Ratings, XP, quest progress and match actions are written
+//     only by server services after validation.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+// Prisma 7 takes the connection URL from `prisma.config.ts` (for migrations)
+// and from the driver adapter passed to `PrismaClient` (at runtime), rather
+// than from this block. See src/db/client.ts.
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Identity
+// ---------------------------------------------------------------------------
+
+model User {
+  id           String   @id @default(cuid())
+  displayName  String   @db.VarChar(40)
+  /// Total lifetime XP. Level is derived, never stored, so the curve can change.
+  xp           Int      @default(0)
+  /// Soft currency. Off-chain by design — see docs/ECONOMY.md.
+  shards       Int      @default(0)
+  hasClaimedStarter Boolean @default(false)
+  starterDeckKey    String? @db.VarChar(64)
+  isBot        Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  lastSeenAt   DateTime @default(now())
+
+  wallets            Wallet[]
+  decks              Deck[]
+  ownership          CardOwnership[]
+  stats              PlayerStats?
+  seasonStats        SeasonStats[]
+  matchPlayers       MatchPlayer[]
+  quests             PlayerQuest[]
+  achievements       PlayerAchievement[]
+  refreshTokens      RefreshToken[]
+  antiCheatEvents    AntiCheatEvent[]
+  starterVouchers    StarterVoucher[]
+
+  @@index([isBot])
+  @@index([xp])
+}
+
+model Wallet {
+  id        String   @id @default(cuid())
+  /// Lowercased checksum-insensitive address. Unique across the whole system.
+  address   String   @unique @db.VarChar(42)
+  chainId   Int
+  userId    String
+  isPrimary Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  /// SHA-256 of the token. The plaintext is never stored, so a database leak
+  /// does not hand out sessions.
+  tokenHash String   @unique @db.VarChar(64)
+  userId    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+// ---------------------------------------------------------------------------
+// Cards and ownership
+// ---------------------------------------------------------------------------
+
+/// The static card set, seeded from `@aetherforge/cards`. Never user-writable.
+model Card {
+  id          Int      @id
+  slug        String   @unique @db.VarChar(64)
+  name        String   @db.VarChar(64)
+  description String   @db.VarChar(400)
+  flavor      String   @db.VarChar(400)
+  type        String   @db.VarChar(16)
+  rarity      String   @db.VarChar(16)
+  faction     String   @db.VarChar(16)
+  element     String   @db.VarChar(16)
+  setCode     String   @db.VarChar(16)
+  cost        Int
+  attack      Int?
+  health      Int?
+  keywords    String[]
+  maxSupply   Int
+  isToken     Boolean  @default(false)
+
+  ownership   CardOwnership[]
+  deckCards   DeckCard[]
+  listings    MarketplaceListing[]
+  sales       MarketplaceSale[]
+
+  @@index([rarity])
+  @@index([faction])
+  @@index([type])
+  @@index([cost])
+}
+
+/// Indexer-owned projection of on-chain ERC-1155 balances.
+model CardOwnership {
+  id        String   @id @default(cuid())
+  userId    String
+  cardId    Int
+  quantity  Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  card Card @relation(fields: [cardId], references: [id])
+
+  @@unique([userId, cardId])
+  @@index([userId])
+  @@index([cardId])
+}
+
+/// One row per address seen on-chain, so balances can be indexed before that
+/// address has ever signed in. Reconciled into `CardOwnership` on first login.
+model WalletBalance {
+  id        String   @id @default(cuid())
+  address   String   @db.VarChar(42)
+  cardId    Int
+  quantity  Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@unique([address, cardId])
+  @@index([address])
+}
+
+// ---------------------------------------------------------------------------
+// Decks
+// ---------------------------------------------------------------------------
+
+model Deck {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String   @db.VarChar(40)
+  faction   String?  @db.VarChar(16)
+  isActive  Boolean  @default(false)
+  /// Sorted card list hashed at save time, so a deck cannot silently drift.
+  validationHash String @db.VarChar(64)
+  isValid   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cards DeckCard[]
+  matchPlayers MatchPlayer[]
+
+  @@index([userId])
+  @@index([userId, isActive])
+}
+
+model DeckCard {
+  id     String @id @default(cuid())
+  deckId String
+  cardId Int
+  count  Int
+
+  deck Deck @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  card Card @relation(fields: [cardId], references: [id])
+
+  @@unique([deckId, cardId])
+  @@index([deckId])
+}
+
+// ---------------------------------------------------------------------------
+// Matches
+// ---------------------------------------------------------------------------
+
+enum MatchMode {
+  CASUAL
+  RANKED
+  PRACTICE
+}
+
+enum MatchStatus {
+  PENDING
+  ACTIVE
+  COMPLETED
+  ABANDONED
+}
+
+model Match {
+  id         String      @id @default(cuid())
+  mode       MatchMode
+  status     MatchStatus @default(PENDING)
+  seasonId   String?
+  /// The seed the engine was created with. With the action log this reproduces
+  /// the entire match exactly.
+  seed       BigInt
+  cardSetVersion String   @db.VarChar(32)
+  turns      Int         @default(0)
+  winnerSide Int?
+  endReason  String?     @db.VarChar(32)
+  startedAt  DateTime    @default(now())
+  endedAt    DateTime?
+
+  players MatchPlayer[]
+  actions MatchAction[]
+  season  Season?       @relation(fields: [seasonId], references: [id])
+
+  @@index([status])
+  @@index([seasonId])
+  @@index([endedAt])
+}
+
+model MatchPlayer {
+  id            String  @id @default(cuid())
+  matchId       String
+  userId        String
+  deckId        String?
+  side          Int
+  result        String? @db.VarChar(8)
+  ratingBefore  Int
+  ratingAfter   Int?
+  ratingDelta   Int     @default(0)
+  xpGained      Int     @default(0)
+  shardsGained  Int     @default(0)
+  /// Denormalised end-of-match counters, used by quests and achievements.
+  damageDealt   Int     @default(0)
+  cardsPlayed   Int     @default(0)
+  creaturesKilled Int   @default(0)
+  creaturesLost Int     @default(0)
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deck  Deck? @relation(fields: [deckId], references: [id], onDelete: SetNull)
+
+  @@unique([matchId, side])
+  @@index([userId])
+  @@index([matchId])
+}
+
+/// Append-only action log. Together with `Match.seed` this is a full replay.
+model MatchAction {
+  id        String   @id @default(cuid())
+  matchId   String
+  sequence  Int
+  side      Int
+  type      String   @db.VarChar(24)
+  payload   Json
+  createdAt DateTime @default(now())
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, sequence])
+  @@index([matchId])
+}
+
+// ---------------------------------------------------------------------------
+// Ladder
+// ---------------------------------------------------------------------------
+
+model PlayerStats {
+  userId      String   @id
+  rating      Int      @default(1000)
+  peakRating  Int      @default(1000)
+  wins        Int      @default(0)
+  losses      Int      @default(0)
+  draws       Int      @default(0)
+  streak      Int      @default(0)
+  bestStreak  Int      @default(0)
+  matchesPlayed Int    @default(0)
+  lastMatchAt DateTime?
+  lastWinAt   DateTime?
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([rating])
+}
+
+model Season {
+  id        String   @id @default(cuid())
+  number    Int      @unique
+  name      String   @db.VarChar(64)
+  startsAt  DateTime
+  endsAt    DateTime
+  isActive  Boolean  @default(false)
+  /// Published once standings are final; mirrors RewardDistributor on-chain.
+  merkleRoot String? @db.VarChar(66)
+  rewardsFinalisedAt DateTime?
+
+  stats   SeasonStats[]
+  matches Match[]
+
+  @@index([isActive])
+}
+
+model SeasonStats {
+  id       String @id @default(cuid())
+  seasonId String
+  userId   String
+  rating   Int    @default(1000)
+  peakRating Int  @default(1000)
+  wins     Int    @default(0)
+  losses   Int    @default(0)
+  draws    Int    @default(0)
+  streak   Int    @default(0)
+  updatedAt DateTime @updatedAt
+
+  season Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([seasonId, userId])
+  @@index([seasonId, rating])
+}
+
+// ---------------------------------------------------------------------------
+// Progression
+// ---------------------------------------------------------------------------
+
+enum QuestCadence {
+  DAILY
+  WEEKLY
+}
+
+model Quest {
+  id          String       @id @default(cuid())
+  key         String       @unique @db.VarChar(48)
+  name        String       @db.VarChar(64)
+  description String       @db.VarChar(200)
+  cadence     QuestCadence
+  /// The counter this quest watches, e.g. `matches_won`, `cards_played`.
+  metric      String       @db.VarChar(32)
+  target      Int
+  xpReward    Int
+  shardReward Int
+  isActive    Boolean      @default(true)
+
+  players PlayerQuest[]
+
+  @@index([cadence, isActive])
+}
+
+model PlayerQuest {
+  id          String   @id @default(cuid())
+  userId      String
+  questId     String
+  progress    Int      @default(0)
+  completedAt DateTime?
+  claimedAt   DateTime?
+  /// The rollover boundary this assignment belongs to. Makes each day's or
+  /// week's copy of a quest a distinct row rather than a mutated one.
+  periodStart DateTime
+  expiresAt   DateTime
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quest Quest @relation(fields: [questId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questId, periodStart])
+  @@index([userId, expiresAt])
+}
+
+model Achievement {
+  id          String @id @default(cuid())
+  key         String @unique @db.VarChar(48)
+  name        String @db.VarChar(64)
+  description String @db.VarChar(200)
+  category    String @db.VarChar(24)
+  metric      String @db.VarChar(32)
+  target      Int
+  xpReward    Int
+  shardReward Int
+  /// Hidden achievements are not listed until unlocked.
+  isSecret    Boolean @default(false)
+
+  players PlayerAchievement[]
+
+  @@index([category])
+}
+
+model PlayerAchievement {
+  id            String   @id @default(cuid())
+  userId        String
+  achievementId String
+  progress      Int      @default(0)
+  unlockedAt    DateTime?
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+  @@index([userId])
+}
+
+// ---------------------------------------------------------------------------
+// Marketplace projection
+// ---------------------------------------------------------------------------
+
+enum ListingStatus {
+  ACTIVE
+  SOLD
+  CANCELLED
+  EXPIRED
+}
+
+model MarketplaceListing {
+  /// On-chain listing id, as a string so a uint256 never loses precision.
+  listingId    String        @id @db.VarChar(78)
+  cardId       Int
+  seller       String        @db.VarChar(42)
+  amount       Int
+  amountSold   Int           @default(0)
+  /// wei. NUMERIC(78,0) holds a full uint256 exactly and — unlike a string —
+  /// sorts and range-filters numerically in SQL, which is what the marketplace
+  /// price filter and "sort by price" both need.
+  unitPriceWei Decimal       @db.Decimal(78, 0)
+  status       ListingStatus @default(ACTIVE)
+  expiresAt    DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  blockNumber  BigInt
+  txHash       String        @db.VarChar(66)
+
+  card  Card              @relation(fields: [cardId], references: [id])
+  sales MarketplaceSale[]
+
+  @@index([status, cardId])
+  @@index([seller])
+  @@index([status, createdAt])
+  @@index([status, unitPriceWei])
+}
+
+model MarketplaceSale {
+  id           String   @id @default(cuid())
+  listingId    String   @db.VarChar(78)
+  cardId       Int
+  buyer        String   @db.VarChar(42)
+  seller       String   @db.VarChar(42)
+  amount       Int
+  totalPriceWei Decimal @db.Decimal(78, 0)
+  feeWei       Decimal  @db.Decimal(78, 0)
+  blockNumber  BigInt
+  txHash       String   @db.VarChar(66)
+  logIndex     Int
+  soldAt       DateTime @default(now())
+
+  listing MarketplaceListing @relation(fields: [listingId], references: [listingId], onDelete: Cascade)
+  card    Card               @relation(fields: [cardId], references: [id])
+
+  @@unique([txHash, logIndex])
+  @@index([cardId, soldAt])
+  @@index([buyer])
+  @@index([seller])
+}
+
+// ---------------------------------------------------------------------------
+// Chain integration
+// ---------------------------------------------------------------------------
+
+/// One row per indexed contract. The resumable watermark for log ingestion.
+model IndexerCursor {
+  id             String   @id @db.VarChar(64)
+  chainId        Int
+  contractAddress String  @db.VarChar(42)
+  startBlock     BigInt
+  lastBlock      BigInt
+  updatedAt      DateTime @updatedAt
+
+  @@unique([chainId, contractAddress])
+}
+
+/// Starter-pack vouchers the backend has signed. Kept so a nonce is never
+/// reused and so an unredeemed voucher can be re-served rather than reissued.
+model StarterVoucher {
+  id         String   @id @default(cuid())
+  userId     String
+  address    String   @db.VarChar(42)
+  nonce      String   @db.VarChar(78)
+  cardIds    Int[]
+  amounts    Int[]
+  deadline   DateTime
+  signature  String   @db.VarChar(200)
+  redeemedAt DateTime?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([address, nonce])
+  @@index([userId])
+}
+
+// ---------------------------------------------------------------------------
+// Anti-cheat
+// ---------------------------------------------------------------------------
+
+enum Severity {
+  INFO
+  LOW
+  MEDIUM
+  HIGH
+}
+
+/// Every rejected action, scored. A pattern here is what identifies a modified
+/// client; a single row is usually just a race or a stale UI.
+model AntiCheatEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  matchId   String?
+  code      String   @db.VarChar(48)
+  severity  Severity
+  detail    Json
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([severity, createdAt])
+}

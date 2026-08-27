@@ -1,0 +1,44 @@
+{
+  "name": "Chronicle of Ash",
+  "description": "Refuel a spent hand.\n\nEvery page is the last page of a different book.",
+  "image": "/cards/chronicle-of-ash.svg",
+  "external_url": "https://aetherforge.example/cards/chronicle-of-ash",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "EPIC"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "SPELL"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "ARCANE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 5
+    }
+  ],
+  "properties": {
+    "cardId": 9,
+    "slug": "chronicle-of-ash",
+    "abilities": [
+      {
+        "name": "Recollection",
+        "text": "Draw 3 cards.",
+        "trigger": "ON_PLAY"
+      }
+    ],
+    "maxSupply": 5000
+  }
+}

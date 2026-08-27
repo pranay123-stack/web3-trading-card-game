@@ -1,0 +1,48 @@
+{
+  "name": "Aether Well",
+  "description": "Ramps you a full turn ahead if it survives.\n\nIt draws from somewhere. Nobody has established where.",
+  "image": "/cards/aether-well.svg",
+  "external_url": "https://aetherforge.example/cards/aether-well",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "RARE"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "STRUCTURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "ARCANE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 4
+    }
+  ],
+  "properties": {
+    "cardId": 51,
+    "slug": "aether-well",
+    "abilities": [
+      {
+        "name": "Overflow",
+        "text": "At the start of your turn: gain 1 extra energy for that turn.",
+        "trigger": "ON_TURN_START"
+      }
+    ],
+    "maxSupply": 20000
+  }
+}

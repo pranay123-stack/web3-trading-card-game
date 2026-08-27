@@ -1,0 +1,52 @@
+{
+  "name": "Siege Engine",
+  "description": "Clears chaff every time it swings.\n\nSix operators, one purpose, no brakes.",
+  "image": "/cards/siege-engine.svg",
+  "external_url": "https://aetherforge.example/cards/siege-engine",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "UNCOMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "IRONCLAD"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 5
+    },
+    {
+      "trait_type": "Attack",
+      "value": 3
+    },
+    {
+      "trait_type": "Health",
+      "value": 5
+    }
+  ],
+  "properties": {
+    "cardId": 39,
+    "slug": "siege-engine",
+    "abilities": [
+      {
+        "name": "Barrage",
+        "text": "Whenever this attacks: deal 1 damage to all enemy creatures.",
+        "trigger": "ON_ATTACK"
+      }
+    ],
+    "maxSupply": 50000
+  }
+}

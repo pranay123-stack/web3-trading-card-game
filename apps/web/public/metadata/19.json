@@ -1,0 +1,52 @@
+{
+  "name": "Sapling Tender",
+  "description": "Leaves something behind when it dies.\n\n\"Plant on the way out. Always plant on the way out.\"",
+  "image": "/cards/sapling-tender.svg",
+  "external_url": "https://aetherforge.example/cards/sapling-tender",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "VERDANT"
+    },
+    {
+      "trait_type": "Element",
+      "value": "NATURE"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 1
+    },
+    {
+      "trait_type": "Attack",
+      "value": 1
+    },
+    {
+      "trait_type": "Health",
+      "value": 1
+    }
+  ],
+  "properties": {
+    "cardId": 19,
+    "slug": "sapling-tender",
+    "abilities": [
+      {
+        "name": "Last Planting",
+        "text": "On death: summon a 1/1 Sapling.",
+        "trigger": "ON_DEATH"
+      }
+    ],
+    "maxSupply": 100000
+  }
+}

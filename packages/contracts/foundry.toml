@@ -1,0 +1,60 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["node_modules"]
+test = "test"
+script = "script"
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 500
+via_ir = false
+bytecode_hash = "none"
+cbor_metadata = false
+fs_permissions = [
+    { access = "read-write", path = "./deployments" },
+    { access = "read", path = "./card-supply.json" },
+]
+gas_reports = ["CardCollection", "CardMarketplace", "RewardDistributor"]
+
+[lint]
+# `asm-keccak256` asks for inline assembly in place of `keccak256(abi.encode(...))`.
+# Hand-written hashing assembly in an EIP-712 path is exactly the kind of
+# micro-optimisation that turns into a signature-forgery bug; readability wins.
+# `mixed-case-variable` fires on `baseURI_`, which matches the ERC-1155 spec name.
+# `screaming-snake-case-immutable` fires on immutables in test harnesses, where
+# the lower-case name matches the contract it wraps and reads better.
+# `unsafe-cheatcode` fires on `vm.writeFile` in the deploy script, which writes
+# the deployment record on purpose and is scoped by `fs_permissions`.
+exclude_lints = [
+    "asm-keccak256",
+    "mixed-case-variable",
+    "mixed-case-function",
+    "screaming-snake-case-immutable",
+    "unsafe-cheatcode",
+]
+
+[profile.default.fuzz]
+runs = 512
+max_test_rejects = 100000
+
+[profile.default.invariant]
+runs = 128
+depth = 64
+fail_on_revert = false
+
+[profile.ci.fuzz]
+runs = 2048
+
+[fmt]
+line_length = 110
+tab_width = 4
+bracket_spacing = false
+int_types = "long"
+
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"
+localhost = "http://127.0.0.1:8545"
+
+[etherscan]
+sepolia = { key = "${ETHERSCAN_API_KEY}", chain = 11155111 }

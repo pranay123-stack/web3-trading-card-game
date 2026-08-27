@@ -1,0 +1,50 @@
+{
+  "name": "Bulwark Colossus",
+  "description": "A wall that hits back.\n\nSiege engineers refer to it, professionally, as \"the problem\".",
+  "image": "/cards/bulwark-colossus.svg",
+  "external_url": "https://aetherforge.example/cards/bulwark-colossus",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "RARE"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "CREATURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "NEUTRAL"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 6
+    },
+    {
+      "trait_type": "Attack",
+      "value": 5
+    },
+    {
+      "trait_type": "Health",
+      "value": 8
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    }
+  ],
+  "properties": {
+    "cardId": 8,
+    "slug": "bulwark-colossus",
+    "abilities": [],
+    "maxSupply": 20000
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Bastion Wall",
+  "description": "A Structure that must be removed twice.\n\nWalls do not retreat. That is the entire architectural argument.",
+  "image": "/cards/bastion-wall.svg",
+  "external_url": "https://aetherforge.example/cards/bastion-wall",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "COMMON"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "STRUCTURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "IRONCLAD"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 4
+    },
+    {
+      "trait_type": "Health",
+      "value": 5
+    },
+    {
+      "trait_type": "Keyword",
+      "value": "TAUNT"
+    }
+  ],
+  "properties": {
+    "cardId": 36,
+    "slug": "bastion-wall",
+    "abilities": [
+      {
+        "name": "Rubble Guard",
+        "text": "On death: summon a 0/3 Iron Sentry with Taunt.",
+        "trigger": "ON_DEATH"
+      }
+    ],
+    "maxSupply": 100000
+  }
+}

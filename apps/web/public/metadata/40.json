@@ -1,0 +1,48 @@
+{
+  "name": "Aegis Foundry",
+  "description": "A Structure that makes the whole board hard to remove.\n\nIt has produced nothing but armour for a hundred years, and never enough.",
+  "image": "/cards/aegis-foundry.svg",
+  "external_url": "https://aetherforge.example/cards/aegis-foundry",
+  "attributes": [
+    {
+      "trait_type": "Rarity",
+      "value": "RARE"
+    },
+    {
+      "trait_type": "Card Type",
+      "value": "STRUCTURE"
+    },
+    {
+      "trait_type": "Faction",
+      "value": "IRONCLAD"
+    },
+    {
+      "trait_type": "Element",
+      "value": "METAL"
+    },
+    {
+      "trait_type": "Set",
+      "value": "GENESIS"
+    },
+    {
+      "trait_type": "Energy Cost",
+      "value": 5
+    },
+    {
+      "trait_type": "Health",
+      "value": 6
+    }
+  ],
+  "properties": {
+    "cardId": 40,
+    "slug": "aegis-foundry",
+    "abilities": [
+      {
+        "name": "Standard Issue",
+        "text": "Aura: your other creatures have +0/+2.",
+        "trigger": "AURA"
+      }
+    ],
+    "maxSupply": 20000
+  }
+}

@@ -1,0 +1,27 @@
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+!.env.example
+.DS_Store
+*.log
+npm-debug.log*
+pnpm-debug.log*
+# contracts
+packages/contracts/out/
+packages/contracts/cache/
+packages/contracts/broadcast/
+packages/contracts/lib/
+# generated
+packages/shared/src/generated/
+apps/web/public/deployments/
+# test artifacts
+test-results/
+playwright-report/
+.playwright/
